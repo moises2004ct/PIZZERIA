@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PIZZAFIRE | Sabor Auténtico</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+ 
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-accent">PIZZA</span>FIRE
+      </div>
+      <ul class="nav-links">
+        <li><a href="#inicio" class="active">Inicio</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contacto" class="nav-cta">CONTACTO</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+    </div>
+  </nav>
+ 
+  <!-- HERO SECTION -->
+  <section class="hero" id="inicio">
+    <div class="hero-container">
+ 
+      <!-- LEFT: PIZZA + FEATURES -->
+      <div class="hero-left">
+        <div class="hero-badge">🍕 Horno de leña artesanal</div>
+        <h1 class="hero-title">
+          La Pizza que<br/>
+          <span class="title-accent">Mereces Vivir</span>
+        </h1>
+        <p class="hero-subtitle">
+          Masa madre 48 horas, ingredientes frescos del mercado y horno de piedra a 450°C.
+          Cada mordida cuenta una historia.
+        </p>
+ 
+        <div class="hero-features">
+          <div class="feature-item">
+            <span class="feature-icon">✔</span>
+            <strong>Masa Madre Artesanal</strong>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">✔</span>
+            <strong>Ingredientes 100% Frescos</strong>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">✔</span>
+            <strong>Entrega en 30 Minutos</strong>
+          </div>
+        </div>
+ 
+        <div class="pizza-visual">
+          <div class="pizza-glow"></div>
+          <div class="pizza-emoji">🍕</div>
+          <div class="steam">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- RIGHT: REGISTRATION FORM -->
+      <div class="hero-right">
+        <div class="form-card">
+          <h2 class="form-title">Pide Tu Pizza</h2>
+          <p class="form-subtitle">
+            Regístrate y obtén tu primera pizza con <strong>20% de descuento</strong> en tu primer pedido.
+          </p>
+ 
+          <div class="form-group">
+            <input type="text" id="nombre" placeholder="Nombre completo" class="form-input" />
+          </div>
+          <div class="form-group">
+            <input type="email" id="correo" placeholder="Correo electrónico" class="form-input" />
+          </div>
+          <div class="form-group">
+            <input type="tel" id="telefono" placeholder="Teléfono de contacto" class="form-input" />
+          </div>
+ 
+          <div class="pizza-selector">
+            <label class="selector-label">Elige tu favorita</label>
+            <div class="pizza-options">
+              <button class="pizza-opt active" data-pizza="Margarita">🍅 Margarita</button>
+              <button class="pizza-opt" data-pizza="Pepperoni">🍖 Pepperoni</button>
+              <button class="pizza-opt" data-pizza="Cuatro Quesos">🧀 4 Quesos</button>
+              <button class="pizza-opt" data-pizza="Vegetariana">🥦 Veggie</button>
+            </div>
+          </div>
+ 
+          <button class="btn-submit" id="btnPedir">¡PEDIR AHORA!</button>
+          <p class="form-footer">¿Ya tienes cuenta? <a href="#">Inicia Sesión</a></p>
+          <div id="form-message" class="form-message hidden"></div>
+        </div>
+      </div>
+ 
+    </div>
+  </section>
+ 
+  <!-- BENEFITS SECTION -->
+  <section class="benefits">
+    <div class="benefits-container">
+      <h2 class="section-title">¿Por qué <span class="logo-accent">PIZZAFIRE</span>?</h2>
+      <p class="section-subtitle">Cada detalle está pensado para que vivas la mejor experiencia</p>
+ 
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🔥</div>
+          <h3>Horno de Leña</h3>
+          <p>Cocinamos a 450°C en horno de piedra. La corteza crujiente y el interior suave que distingue una pizza de verdad.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🌿</div>
+          <h3>Ingredientes Frescos</h3>
+          <p>Tomates San Marzano importados, mozzarella di bufala y albahaca fresca del huerto. Sin conservantes.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">⚡</div>
+          <h3>Entrega Express</h3>
+          <p>Tu pizza llega caliente en máximo 30 minutos. Si tardamos más, la próxima es gratis. Lo prometemos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ===================== -->
+  <!--   MENÚ COMPLETO       -->
+  <!-- ===================== -->
+  <section class="full-menu" id="menu">
+    <div class="full-menu-container">
+      <h2 class="section-title">Nuestro <span class="title-accent">Menú</span></h2>
+      <p class="section-subtitle">Pizzas artesanales para todos los gustos — horneadas al momento</p>
+ 
+      <!-- Tabs de categoría -->
+      <div class="menu-tabs">
+        <button class="menu-tab active" data-category="clasicas">Clásicas</button>
+        <button class="menu-tab" data-category="especiales">Especiales</button>
+        <button class="menu-tab" data-category="veggie">Veggie</button>
+        <button class="menu-tab" data-category="bebidas">Bebidas</button>
+      </div>
+ 
+      <!-- Clásicas -->
+      <div class="menu-category active" id="cat-clasicas">
+        <div class="full-menu-grid">
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🍕</div>
+            <div class="fmc-info">
+              <h4>Margarita Clásica</h4>
+              <p>Tomate San Marzano, mozzarella fior di latte, albahaca fresca</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Bestseller</span>
+                <span class="fmc-price">S/. 32</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🍖</div>
+            <div class="fmc-info">
+              <h4>Pepperoni Fire</h4>
+              <p>Doble pepperoni importado, mozzarella extra, orégano siciliano</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag popular">Más pedida</span>
+                <span class="fmc-price">S/. 42</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🧀</div>
+            <div class="fmc-info">
+              <h4>Cuatro Quesos</h4>
+              <p>Mozzarella, gorgonzola, parmesano reggiano, ricotta cremosa</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Favorita</span>
+                <span class="fmc-price">S/. 45</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🥓</div>
+            <div class="fmc-info">
+              <h4>Romana Pancetta</h4>
+              <p>Panceta crujiente, cebolla caramelizada, tomate cherry, rúcula</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Nuevo</span>
+                <span class="fmc-price">S/. 46</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Especiales -->
+      <div class="menu-category" id="cat-especiales">
+        <div class="full-menu-grid">
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🦐</div>
+            <div class="fmc-info">
+              <h4>Mar y Fuego</h4>
+              <p>Camarones al ajillo, salsa blanca, limón sutil, cebollín</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Especial</span>
+                <span class="fmc-price">S/. 58</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🥩</div>
+            <div class="fmc-info">
+              <h4>BBQ Brisket</h4>
+              <p>Carne desmechada ahumada, salsa BBQ casera, cebolla morada</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag popular">Top Chef</span>
+                <span class="fmc-price">S/. 55</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🍗</div>
+            <div class="fmc-info">
+              <h4>Pollo Pesto</h4>
+              <p>Pechuga grillada, pesto genovés, tomates secos, parmesano</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Saludable</span>
+                <span class="fmc-price">S/. 48</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🌶️</div>
+            <div class="fmc-info">
+              <h4>Diavola Infernale</h4>
+              <p>Salami picante, chiles rojos, mozzarella, aceite de ají</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">🌶️ Picante</span>
+                <span class="fmc-price">S/. 50</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Veggie -->
+      <div class="menu-category" id="cat-veggie">
+        <div class="full-menu-grid">
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🥦</div>
+            <div class="fmc-info">
+              <h4>Veggie Supreme</h4>
+              <p>Brócoli, pimentón, champiñones, aceituna negra, tomate</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Vegana</span>
+                <span class="fmc-price">S/. 38</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🧅</div>
+            <div class="fmc-info">
+              <h4>Mediterránea</h4>
+              <p>Berenjena asada, cebolla morada, queso feta, espinaca</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Vegetariana</span>
+                <span class="fmc-price">S/. 40</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🍄</div>
+            <div class="fmc-info">
+              <h4>Funghi Tartufo</h4>
+              <p>Mix de hongos silvestres, crema de trufa, parmesano, tomillo</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag popular">Premium</span>
+                <span class="fmc-price">S/. 52</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🫑</div>
+            <div class="fmc-info">
+              <h4>Primavera</h4>
+              <p>Zapallito, espárragos, tomate amarillo, albahaca, ricotta</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Ligera</span>
+                <span class="fmc-price">S/. 36</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Bebidas -->
+      <div class="menu-category" id="cat-bebidas">
+        <div class="full-menu-grid">
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🍺</div>
+            <div class="fmc-info">
+              <h4>Cerveza Artesanal</h4>
+              <p>Selección rotativa de cervecería local — rubia, roja o porter</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Draft</span>
+                <span class="fmc-price">S/. 18</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🍷</div>
+            <div class="fmc-info">
+              <h4>Vino de la Casa</h4>
+              <p>Tinto o blanco, cosecha de temporada — copa o botella</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Copa</span>
+                <span class="fmc-price">S/. 22</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">🥤</div>
+            <div class="fmc-info">
+              <h4>Limonada de Jengibre</h4>
+              <p>Limón fresco, jengibre, menta, toque de miel — sin gas</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Sin alcohol</span>
+                <span class="fmc-price">S/. 14</span>
+              </div>
+            </div>
+          </div>
+          <div class="full-menu-card">
+            <div class="fmc-emoji">☕</div>
+            <div class="fmc-info">
+              <h4>Espresso Italiano</h4>
+              <p>Grano 100% arábica, extracción a 9 bares — solo o cortado</p>
+              <div class="fmc-footer">
+                <span class="fmc-tag">Postre</span>
+                <span class="fmc-price">S/. 8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+    </div>
+  </section>
+ 
+  <!-- MENU PREVIEW (ya existente, renombrado como destacados) -->
+  <section class="menu-preview">
+    <div class="menu-container">
+      <h2 class="section-title">Nuestras <span class="title-accent">Estrellas</span></h2>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-emoji">🍕</div>
+          <h4>Margarita Clásica</h4>
+          <p>Tomate San Marzano, mozzarella, albahaca</p>
+          <span class="price">S/. 32</span>
+        </div>
+        <div class="menu-card featured">
+          <div class="featured-badge">⭐ Más pedida</div>
+          <div class="menu-emoji">🍖</div>
+          <h4>Pepperoni Fire</h4>
+          <p>Doble pepperoni, mozzarella extra, orégano</p>
+          <span class="price">S/. 42</span>
+        </div>
+        <div class="menu-card">
+          <div class="menu-emoji">🧀</div>
+          <h4>Cuatro Quesos</h4>
+          <p>Mozzarella, gorgonzola, parmesano, ricotta</p>
+          <span class="price">S/. 45</span>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ===================== -->
+  <!--   NOSOTROS            -->
+  <!-- ===================== -->
+  <section class="nosotros" id="nosotros">
+    <div class="nosotros-container">
+ 
+      <div class="nosotros-visual">
+        <div class="nos-glow"></div>
+        <div class="nos-emoji">👨‍🍳</div>
+        <div class="nos-stat-card nos-stat-1">
+          <span class="nos-stat-num">12</span>
+          <span class="nos-stat-label">Años de sabor</span>
+        </div>
+        <div class="nos-stat-card nos-stat-2">
+          <span class="nos-stat-num">48h</span>
+          <span class="nos-stat-label">Fermentación</span>
+        </div>
+        <div class="nos-stat-card nos-stat-3">
+          <span class="nos-stat-num">450°C</span>
+          <span class="nos-stat-label">Horno de piedra</span>
+        </div>
+      </div>
+ 
+      <div class="nosotros-text">
+        <span class="nosotros-eyebrow">Nuestra historia</span>
+        <h2 class="nosotros-title">
+          Una familia italiana.<br/>
+          <span class="title-accent">Una receta sin secretos.</span>
+        </h2>
+        <p class="nosotros-desc">
+          Todo comenzó en 2012, cuando el nonno Carmelo trajo desde Nápoles una receta familiar con más de tres generaciones de historia. La masa madre que usamos hoy es descendiente directa de aquella levadura que cruzó el Atlántico en un frasco de vidrio.
+        </p>
+        <p class="nosotros-desc">
+          Hoy, desde Lima, seguimos horneando cada pizza con las mismas manos lentas y el mismo horno de leña que él diseñó. No usamos congelados, no usamos atajos. Solo ingredientes frescos, tiempo y fuego real.
+        </p>
+ 
+        <div class="nosotros-valores">
+          <div class="valor-item">
+            <span class="valor-icon">🫶</span>
+            <div>
+              <strong>Tradición familiar</strong>
+              <p>Receta napolitana de 3 generaciones</p>
+            </div>
+          </div>
+          <div class="valor-item">
+            <span class="valor-icon">🌱</span>
+            <div>
+              <strong>Sin aditivos</strong>
+              <p>Ingredientes 100% naturales y frescos</p>
+            </div>
+          </div>
+          <div class="valor-item">
+            <span class="valor-icon">🔥</span>
+            <div>
+              <strong>Fuego real</strong>
+              <p>Horno de leña a 450°C, sin excepciones</p>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+    </div>
+  </section>
+ 
+  <!-- ===================== -->
+  <!--   BLOG                -->
+  <!-- ===================== -->
+  <section class="blog" id="blog">
+    <div class="blog-container">
+      <h2 class="section-title">El <span class="title-accent">Blog</span> de PizzaFire</h2>
+      <p class="section-subtitle">Historias, recetas y secretos del horno — directo de la cocina</p>
+ 
+      <div class="blog-grid">
+ 
+        <article class="blog-card blog-featured">
+          <div class="blog-cover">
+            <span class="blog-cover-emoji">🍕</span>
+          </div>
+          <div class="blog-content">
+            <span class="blog-category">Técnica</span>
+            <h3>El secreto de la masa madre: 48 horas que cambian todo</h3>
+            <p>La diferencia entre una pizza ordinaria y una extraordinaria no está en los toppings. Está en las horas de fermentación y en la temperatura del agua. Te contamos el proceso completo.</p>
+            <div class="blog-meta">
+              <span>👨‍🍳 Carmelo Jr.</span>
+              <span>·</span>
+              <span>10 jun 2026</span>
+            </div>
+            <a href="#" class="blog-link">Leer artículo →</a>
+          </div>
+        </article>
+ 
+        <article class="blog-card">
+          <div class="blog-cover blog-cover-sm">
+            <span class="blog-cover-emoji">🔥</span>
+          </div>
+          <div class="blog-content">
+            <span class="blog-category">Historia</span>
+            <h3>Por qué el horno de leña cambia el sabor para siempre</h3>
+            <p>El calor radiante del horno de piedra crea una corteza imposible de replicar en horno eléctrico. La ciencia detrás del crunch perfecto.</p>
+            <div class="blog-meta">
+              <span>👩‍🍳 Valentina R.</span>
+              <span>·</span>
+              <span>2 jun 2026</span>
+            </div>
+            <a href="#" class="blog-link">Leer artículo →</a>
+          </div>
+        </article>
+ 
+        <article class="blog-card">
+          <div class="blog-cover blog-cover-sm">
+            <span class="blog-cover-emoji">🧀</span>
+          </div>
+          <div class="blog-content">
+            <span class="blog-category">Ingredientes</span>
+            <h3>Mozzarella di bufala: por qué importamos la nuestra</h3>
+            <p>No toda la mozzarella es igual. El suero de búfala campana tiene una cremosidad y acidez únicas que ningún sustituto local logra replicar.</p>
+            <div class="blog-meta">
+              <span>🧑‍🍳 Marco T.</span>
+              <span>·</span>
+              <span>25 may 2026</span>
+            </div>
+            <a href="#" class="blog-link">Leer artículo →</a>
+          </div>
+        </article>
+ 
+        <article class="blog-card">
+          <div class="blog-cover blog-cover-sm">
+            <span class="blog-cover-emoji">🌿</span>
+          </div>
+          <div class="blog-content">
+            <span class="blog-category">Receta</span>
+            <h3>Cómo hacer pesto genovés en casa (sin procesadora)</h3>
+            <p>El mortero es el secreto. Te enseñamos la técnica del nonno Carmelo para un pesto con textura y color que ninguna licuadora puede lograr.</p>
+            <div class="blog-meta">
+              <span>👨‍🍳 Carmelo Jr.</span>
+              <span>·</span>
+              <span>18 may 2026</span>
+            </div>
+            <a href="#" class="blog-link">Leer artículo →</a>
+          </div>
+        </article>
+ 
+      </div>
+ 
+      <div class="blog-cta-wrap">
+        <a href="#" class="blog-cta-btn">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ===================== -->
+  <!--   CONTACTO            -->
+  <!-- ===================== -->
+  <section class="contacto" id="contacto">
+    <div class="contacto-container">
+      <div class="contacto-text">
+        <h2 class="contacto-title">¿Listo para pedir?<br/><span class="title-accent">Estamos a un clic.</span></h2>
+        <p>Llámanos, escríbenos o pasa por el local. Tu pizza estará lista antes de que te des cuenta.</p>
+        <div class="contacto-items">
+          <div class="contacto-item"><span>📍</span><span>Av. La Marina 420, Miraflores, Lima</span></div>
+          <div class="contacto-item"><span>📞</span><span>(01) 234-5678</span></div>
+          <div class="contacto-item"><span>✉️</span><span>hola@pizzafire.pe</span></div>
+          <div class="contacto-item"><span>🕐</span><span>Lun – Dom: 12:00 pm – 11:00 pm</span></div>
+        </div>
+      </div>
+      <div class="contacto-map">
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <p>Av. La Marina 420<br/>Miraflores, Lima</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo"><span class="logo-accent">PIZZA</span>FIRE</div>
+      <p>© 2026 PizzaFire. Todos los derechos reservados. Lima, Perú.</p>
+      <div class="footer-links">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
